@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 // 归档离线冒烟：导航 + 库页面 + 只读接口。完整抓取流程由后端单测覆盖。
 test('归档页与统一外壳可用', async ({ page }) => {
   await page.goto('/')
-  const nav = page.locator('.app-nav')
+  const nav = page.locator('.hub-nav')
   await expect(nav.getByRole('button', { name: '归档' })).toBeVisible()
   await expect(nav.getByRole('button', { name: '热门' })).toBeVisible()
   await expect(nav.getByRole('button', { name: '下载' })).toBeVisible()
