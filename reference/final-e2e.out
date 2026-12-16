@@ -1,0 +1,19 @@
+
+Running 8 tests using 3 workers
+
+(node:3292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\e2e\download.spec.ts:4:1 › 下载页拒绝非 B 站链接，任务列表可用 (450ms)
+  ok 2 [chromium] › tests\e2e\archive.spec.ts:4:1 › 归档页与统一外壳可用 (460ms)
+  ok 4 [chromium] › tests\e2e\download.spec.ts:27:1 › 多 P 未显式指定会报错 (227ms)
+  ok 3 [chromium] › tests\e2e\hot.spec.ts:12:1 › 列表、搜索与主题切换 (768ms)
+  ok 5 [chromium] › tests\e2e\archive.spec.ts:27:1 › 从热门行进入归档详情（跨模块联动） (430ms)
+  ok 6 [chromium] › tests\e2e\hot.spec.ts:29:1 › 统计页的点赞 TOP 10 来自完整数据集 (512ms)
+  ok 7 [chromium] › tests\e2e\hot.spec.ts:53:1 › 视频行是可直接打开的链接，导出有下载地址 (370ms)
+  ok 8 [chromium] › tests\e2e\hot.spec.ts:65:1 › 日志面板能连上 WebSocket (879ms)
+
+  8 passed (3.5s)

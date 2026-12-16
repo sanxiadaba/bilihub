@@ -1,0 +1,64 @@
+
+=== tests\backend ===
+............................................skipped comment refresh because the remote result was far smaller
+..............................................rejected request with a non-local Host header
+..rejected request with a non-local Host header
+..rejected mutating request with untrusted browser origin
+..rejected mutating request with untrusted browser origin
+........................task queue state could not be written: locked
+.............................数据库不存在，请刷新数据库列表
+skipped comment refresh because the remote result was far smaller
+..........................................................................ignored unreadable UP video cache
+.................target database has 1 rows but the legacy copy has 4; keeping the legacy database
+....................................................delete target no longer exists; treated as finished
+..............
+----------------------------------------------------------------------
+Ran 306 tests in 44.411s
+
+OK
+
+=== backend\tests\hot ===
+.................................................
+----------------------------------------------------------------------
+Ran 49 tests in 0.210s
+
+OK
+
+=== backend\tests\download ===
+.........................................
+----------------------------------------------------------------------
+Ran 41 tests in 0.049s
+
+OK
+
+=== backend\tests\unified ===
+2026-12-16 21:32:23,378 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,379 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+2026-12-16 21:32:23,390 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,390 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+2026-12-16 21:32:23,396 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,397 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+2026-12-16 21:32:23,401 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,401 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+2026-12-16 21:32:23,403 INFO health check
+2026-12-16 21:32:23,406 INFO listed local videos
+2026-12-16 21:32:23,411 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,412 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+2026-12-16 21:32:23,421 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,422 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+2026-12-16 21:32:23,426 INFO stop requested for a running task
+2026-12-16 21:32:23,426 INFO stop requested for a running sync task
+2026-12-16 21:32:23,429 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,430 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+2026-12-16 21:32:23,431 INFO cookie status checked
+2026-12-16 21:32:23,436 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,437 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+2026-12-16 21:32:23,471 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,472 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+2026-12-16 21:32:23,476 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:32:23,477 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-ezi0ipst
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.218s
+
+OK

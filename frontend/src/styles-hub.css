@@ -1,0 +1,457 @@
+/* BiliHub 统一外壳与新增模块样式。沿用工具型界面：紧凑、可扫描、中文优先。 */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.app-nav {
+  border-right: 1px solid var(--line, #e5e7eb);
+  background: var(--panel, #f8fafc);
+  padding: 12px 8px;
+}
+
+.app-brand {
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 8px 14px;
+}
+
+.app-nav nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-nav button {
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.app-nav button.active {
+  background: var(--accent, #2563eb);
+  color: #fff;
+}
+
+.app-content {
+  min-width: 0;
+  padding: 16px 20px 40px;
+}
+
+/* 热门 */
+.hot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hot-header h1 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.hot-actions,
+.hot-toolbar,
+.settings-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.hot-button,
+.hot-toolbar button,
+.hot-toolbar select,
+.download-form button,
+.download-tasks button {
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: var(--panel, #fff);
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.hot-toolbar input {
+  flex: 1;
+  min-width: 180px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: var(--panel, #fff);
+  color: inherit;
+}
+
+.hot-page .error,
+.download-page .error {
+  padding: 8px 10px;
+  border: 1px solid #ef4444;
+  border-radius: 6px;
+  color: #b91c1c;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.video-list .rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.video-list li {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-list .row {
+  display: grid;
+  grid-template-columns: 28px 120px minmax(0, 1fr) 260px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line, #e5e7eb);
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.video-list li:first-child .row {
+  border-top: 0;
+}
+
+.video-list .rank {
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.video-list .rank.top {
+  color: var(--accent, #fb7299);
+}
+
+.video-list .cover {
+  position: relative;
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--panel-2, #f1f5f9);
+}
+
+.video-list .cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.video-list .duration {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 11px;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.video-list .body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.video-list .title {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-list .sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted, #64748b);
+}
+
+.video-list .avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.video-list .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted, #64748b);
+  text-align: right;
+}
+
+.video-list .stats b {
+  display: block;
+  color: inherit;
+}
+
+.video-list .row-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.video-list .row-actions button {
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+.stats-view .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stats-view .card {
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.stats-view .label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted, #64748b);
+}
+
+.stats-view .tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.stats-view .tabs button[aria-selected="true"] {
+  background: var(--accent, #2563eb);
+  color: #fff;
+}
+
+.stats-view .top-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.stats-view .top-list li {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line, #e5e7eb);
+}
+
+.stats-view .top-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stats-view .top-line a {
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-view .meter {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--panel-2, #f1f5f9);
+  margin-top: 4px;
+}
+
+.stats-view .meter i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent, #fb7299);
+}
+
+.log-dialog {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: min(520px, calc(100vw - 32px));
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 10px;
+  background: var(--panel, #fff);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  z-index: 50;
+}
+
+.log-dialog header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line, #e5e7eb);
+}
+
+.log-dialog header button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.log-list {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.log-list .log {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+/* 下载与设置 */
+.download-page h1,
+.settings-page h1 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.download-page h2,
+.settings-page h2 {
+  font-size: 14px;
+  margin: 18px 0 8px;
+}
+
+.hint {
+  color: var(--muted, #64748b);
+  font-size: 12px;
+}
+
+.download-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  align-items: end;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.download-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.download-form input[type="text"],
+.download-form input:not([type]),
+.download-form select {
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: var(--panel, #fff);
+  color: inherit;
+}
+
+.download-form label:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+}
+
+.download-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.download-tasks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line, #e5e7eb);
+  font-size: 12px;
+}
+
+.download-tasks .status {
+  font-weight: 600;
+  min-width: 60px;
+}
+
+.download-tasks .id {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.download-tasks .error-text {
+  color: #b91c1c;
+}
+
+.settings-page textarea {
+  width: 100%;
+  max-width: 720px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 6px;
+  padding: 8px;
+  background: var(--panel, #fff);
+  color: inherit;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .app-nav {
+    border-right: 0;
+    border-bottom: 1px solid var(--line, #e5e7eb);
+  }
+  .app-nav nav {
+    flex-direction: row;
+  }
+  .video-list .row {
+    grid-template-columns: 24px 96px minmax(0, 1fr);
+  }
+  .video-list .stats {
+    display: none;
+  }
+}

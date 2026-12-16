@@ -1,0 +1,29 @@
+# 运行时数据
+data/
+logs/
+dist/
+release/
+node_modules/
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Cookie / 密钥 / 数据库
+cookie.txt
+cookies.txt
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# 本地续做状态（不入 Git）
+.dsh/
+
+# 测试与工具缓存
+playwright-report/
+test-results/
+*.log
+.DS_Store

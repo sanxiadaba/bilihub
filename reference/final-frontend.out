@@ -1,0 +1,28 @@
+
+ RUN  v4.1.12 C:/software/svn/z_code/Git/bilihub/frontend
+
+ ✓ tests/components/ErrorBoundary.test.tsx (3 tests) 299ms
+ ✓ tests/components/ui/VirtualList.test.tsx (6 tests) 325ms
+ ✓ tests/components/comments/commentComponents.test.tsx (4 tests) 253ms
+ ✓ tests/components/video-library/dialogA11y.test.tsx (4 tests) 462ms
+ ✓ tests/components/danmaku/danmakuPage.test.tsx (3 tests) 595ms
+     ✓ falls back to the largest item progress when max_progress is 0  424ms
+ ✓ tests/components/video-library/videoLibraryComponents.test.tsx (10 tests) 506ms
+     ✓ virtualizes long video lists instead of rendering every card  410ms
+ ✓ tests/components/comments/commentPage.test.tsx (3 tests) 883ms
+     ✓ shows 没有匹配的评论 in the detail pane when every comment is filtered out  441ms
+ ✓ tests/components/video-library/managementComponents.test.tsx (12 tests) 72ms
+ ✓ tests/hooks/useProgressPolling.test.tsx (4 tests) 82ms
+ ✓ tests/api/client.test.ts (16 tests) 52ms
+ ✓ tests/components/danmaku/danmakuUtils.test.ts (3 tests) 21ms
+ ✓ tests/components/danmaku/danmakuComponents.test.tsx (3 tests) 25ms
+ ✓ tests/components/common.test.tsx (2 tests) 27ms
+ ✓ tests/lib/videoLibrary.test.ts (14 tests) 22ms
+ ✓ tests/lib/csv.test.ts (4 tests) 6ms
+ ✓ tests/lib/utils.test.ts (5 tests) 11ms
+
+ Test Files  16 passed (16)
+      Tests  96 passed (96)
+   Start at  21:29:30
+   Duration  8.57s (transform 3.01s, setup 5.43s, import 5.15s, tests 3.64s, environment 30.36s)
+

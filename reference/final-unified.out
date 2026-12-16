@@ -1,0 +1,30 @@
+2026-12-16 21:29:36,363 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:36,364 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+2026-12-16 21:29:36,392 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:36,393 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+2026-12-16 21:29:36,465 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:36,466 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+2026-12-16 21:29:36,511 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:36,512 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+2026-12-16 21:29:36,515 INFO health check
+2026-12-16 21:29:36,520 INFO listed local videos
+2026-12-16 21:29:36,617 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:36,619 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+2026-12-16 21:29:36,741 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:36,741 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+2026-12-16 21:29:36,748 INFO stop requested for a running task
+2026-12-16 21:29:36,748 INFO stop requested for a running sync task
+2026-12-16 21:29:36,807 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:36,808 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+2026-12-16 21:29:36,812 INFO cookie status checked
+2026-12-16 21:29:36,867 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:36,867 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+2026-12-16 21:29:37,057 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:37,058 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+2026-12-16 21:29:37,178 WARNING 已有 BiliHub 实例在运行
+2026-12-16 21:29:37,179 INFO BiliHub 已启动，数据目录 C:\Users\Administrator\AppData\Local\Temp\bilihub-test-q55onbz9
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 1.137s
+
+OK

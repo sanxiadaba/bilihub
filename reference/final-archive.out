@@ -1,0 +1,16 @@
+............................................skipped comment refresh because the remote result was far smaller
+..............................................rejected request with a non-local Host header
+..rejected request with a non-local Host header
+..rejected mutating request with untrusted browser origin
+..rejected mutating request with untrusted browser origin
+........................task queue state could not be written: locked
+.............................数据库不存在，请刷新数据库列表
+skipped comment refresh because the remote result was far smaller
+..........................................................................ignored unreadable UP video cache
+.................target database has 1 rows but the legacy copy has 4; keeping the legacy database
+....................................................delete target no longer exists; treated as finished
+..............
+----------------------------------------------------------------------
+Ran 306 tests in 47.408s
+
+OK
