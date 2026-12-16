@@ -122,7 +122,7 @@ def main() -> int:
             return 2
         emit(
             "done",
-            files=list(result.files),
+            files=[str(p) for p in result.files],
             downloaded_entries=result.downloaded_entries,
         )
         return 0

@@ -657,7 +657,8 @@ def cookie_header_from_text(text):
 def load_cookie_file(path):
     if not path or not Path(path).exists():
         return ""
-    return cookie_header_from_text(Path(path).read_text(encoding="utf-8", errors="ignore"))
+    # utf-8-sig 兼容带/不带 BOM 的 cookie 文件；BOM 残留会让 header 编码在 latin-1 处炸。
+    return cookie_header_from_text(Path(path).read_text(encoding="utf-8-sig", errors="ignore"))
 
 
 def inspect_cookie_status(path, *, check_remote=True):

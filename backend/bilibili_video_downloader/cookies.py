@@ -70,7 +70,8 @@ class FileCookieProvider(CookieProvider):
     def get_cookie_header(self) -> str:
         if not self.path.is_file():
             raise CookieError(f"Cookie 文件不存在：{self.path}")
-        text = self.path.read_text(encoding="utf-8", errors="ignore").strip()
+        # utf-8-sig 兼容带/不带 BOM 的文件（BOM 会让 Cookie header 编码失败）。
+        text = self.path.read_text(encoding="utf-8-sig", errors="ignore").strip()
         if not text:
             raise CookieError(f"Cookie 文件为空：{self.path}")
         pairs = parse_cookie_text(text, domains=self.domains)

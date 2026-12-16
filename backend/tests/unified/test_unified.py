@@ -215,5 +215,52 @@ class StaticContractTests(unittest.TestCase):
         self.assertEqual(response.headers["content-encoding"], "gzip")
 
 
+class DownloadWorkerSerializationTests(unittest.TestCase):
+    def test_done_event_files_are_json_serializable(self):
+        """回归：result.files 含 WindowsPath 时，done 事件必须能被 json.dumps 序列化。
+
+        旧实现 emit("done", files=list(result.files)) 把 Path 对象交给 json.dumps，
+        抛 TypeError 后被 main 的兜底 except 转成 error 事件，任务被误标 error。
+        """
+        import io
+        import json as jsonlib
+        import sys as syslib
+        from contextlib import redirect_stdout
+
+        from bilibili_video_downloader.models import DownloadResult
+        from workers import download_worker
+
+        payload = jsonlib.dumps(
+            {
+                "options": {"url": "BV18tUAzhExv", "all_parts": True, "quality": "audio"},
+                "cookie_header": "",
+            }
+        ) + "\n"
+
+        fake_result = DownloadResult(
+            url="https://www.bilibili.com/video/BV18tUAzhExv",
+            files=[Path("downloads/audio.m4a"), Path("downloads/cover.jpg")],
+            downloaded_entries=1,
+        )
+        fake_downloader = mock.MagicMock()
+        fake_downloader.download.return_value = fake_result
+
+        stdout = io.StringIO()
+        with mock.patch.object(
+            download_worker, "BilibiliVideoDownloader", return_value=fake_downloader
+        ), mock.patch.object(syslib, "stdin", io.StringIO(payload)), redirect_stdout(stdout):
+            code = download_worker.main()
+
+        self.assertEqual(code, 0)
+        events = [jsonlib.loads(line) for line in stdout.getvalue().splitlines() if line.strip()]
+        kinds = [e["event"] for e in events]
+        self.assertNotIn("error", kinds, events)
+        done = [e for e in events if e["event"] == "done"]
+        self.assertEqual(len(done), 1, events)
+        self.assertEqual(done[0]["files"], [str(p) for p in fake_result.files])
+        self.assertTrue(all(isinstance(p, str) for p in done[0]["files"]))
+        jsonlib.dumps(done[0])  # done 事件的 payload 必须可被序列化
+
+
 if __name__ == "__main__":
     unittest.main()
