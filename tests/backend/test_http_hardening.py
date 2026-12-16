@@ -1,6 +1,7 @@
 import http.client
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import threading
@@ -241,14 +242,29 @@ class BindHostTests(unittest.TestCase):
 
 
 class SingleInstanceLockTests(unittest.TestCase):
+    def _try_acquire_in_child(self, name, lock_dir):
+        backend = Path(__file__).resolve().parents[2] / "backend"
+        code = (
+            "import sys\n"
+            f"sys.path.insert(0, {str(backend)!r})\n"
+            "from server import SingleInstanceLock\n"
+            f"lock = SingleInstanceLock(name={name!r}, lock_dir={lock_dir!r})\n"
+            "raise SystemExit(0 if lock.acquire() else 1)\n"
+        )
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(backend) + os.pathsep + env.get("PYTHONPATH", "")
+        env["BILIBILI_PRELOAD"] = "0"
+        return subprocess.run([sys.executable, "-B", "-c", code], env=env, capture_output=True).returncode
+
     def test_second_instance_is_refused_and_the_lock_is_reusable(self):
         with tempfile.TemporaryDirectory() as tmp:
             name = f"dsh-single-instance-test-{os.getpid()}"
             first = SingleInstanceLock(name=name, lock_dir=tmp)
             self.assertTrue(first.acquire())
-            second = SingleInstanceLock(name=name, lock_dir=tmp)
             try:
-                self.assertFalse(second.acquire())
+                # A real second instance is another process; test that boundary portably
+                # (Windows uses a named mutex, POSIX a pid lock file).
+                self.assertNotEqual(self._try_acquire_in_child(name, tmp), 0)
             finally:
                 first.release()
             third = SingleInstanceLock(name=name, lock_dir=tmp)

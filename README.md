@@ -74,6 +74,14 @@ python3 -B -m unittest discover -s tests/backend -p 'test_*.py'
 
 不使用 GitHub Actions；不接远端；不做跨机操作。
 
+## 打包（Windows）
+
+```powershell
+pnpm package:windows   # 前端构建 + Nuitka 打包，产物在 release/bilihub/bilihub.exe
+```
+
+需要 Python 3.11+、Node 22.12+、pnpm；Nuitka 由 uvx 取用或需已安装。图标源是 `assets/app-icon.png`。
+
 ## CLI
 
 ```powershell

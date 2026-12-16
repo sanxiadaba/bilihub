@@ -73,7 +73,7 @@ class DesktopPackagingReleaseTests(unittest.TestCase):
             ), patch("desktop_entry.shutdown_logging"):
                 server = MagicMock()
                 create_server.return_value = (server, 8001)
-                with patch("sys.argv", ["bilibili-comment-danmaku-tool.exe", "--no-browser"]):
+                with patch("sys.argv", ["bilihub.exe", "--no-browser"]):
                     with redirect_stdout(io.StringIO()):
                         desktop_entry.main()
 
@@ -89,7 +89,7 @@ class DesktopPackagingReleaseTests(unittest.TestCase):
 
     def test_desktop_entry_forwards_cli_without_initializing_server(self):
         with patch("app_cli.main", return_value=7) as cli_main, patch("desktop_entry.create_threading_server") as create_server:
-            with patch("sys.argv", ["bilibili-comment-danmaku-tool.exe", "--cli", "--json", "list-space", "1538787344"]):
+            with patch("sys.argv", ["bilihub.exe", "--cli", "--json", "list-space", "1538787344"]):
                 with self.assertRaises(SystemExit) as raised:
                     desktop_entry.main()
 

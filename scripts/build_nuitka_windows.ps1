@@ -2,14 +2,14 @@ $ErrorActionPreference = "Stop"
 
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
 $releaseRoot = Join-Path $root "release"
-$appName = "bilibili-comment-danmaku-tool"
+$appName = "bilihub"
 $outputDir = Join-Path $releaseRoot $appName
 $internalDir = Join-Path $outputDir "_internal"
 $entry = Join-Path $root "backend\desktop_entry.py"
 $distDir = Join-Path $root "dist"
 $outputExe = Join-Path $outputDir "$appName.exe"
 $iconSource = Join-Path $root "assets\app-icon.png"
-$iconPath = Join-Path $env:TEMP "bilibili-comment-danmaku-tool.ico"
+$iconPath = Join-Path $env:TEMP "$appName.ico"
 
 Set-Location $root
 
@@ -158,7 +158,7 @@ class Launcher
         string target = Path.Combine(root, "_internal", "$appName.exe");
         if (!File.Exists(target))
         {
-            MessageBox.Show("Missing runtime executable: " + target, "Bilibili Comment Danmaku Tool", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("Missing runtime executable: " + target, "BiliHub", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
         if (args.Length > 0 && IsCliMode(args[0]))
@@ -183,7 +183,7 @@ class Launcher
         {
             if (process == null)
             {
-                MessageBox.Show("Failed to start local service.", "Bilibili Comment Danmaku Tool", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("Failed to start local service.", "BiliHub", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return 1;
             }
             using (var form = new StatusForm(process, url, logPath))
@@ -279,7 +279,7 @@ class StatusForm : Form
     public StatusForm(Process process, string url, string logPath)
     {
         this.process = process;
-        Text = "Bilibili Comment Danmaku Tool";
+            Text = "BiliHub";
         Width = 520;
         Height = 230;
         StartPosition = FormStartPosition.CenterScreen;

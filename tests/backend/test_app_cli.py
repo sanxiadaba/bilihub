@@ -303,7 +303,8 @@ class AppCliTests(unittest.TestCase):
         script = (ROOT / "scripts" / "build_nuitka_windows.ps1").read_text(encoding="utf-8")
 
         self.assertIn("assets\\app-icon.png", script)
-        self.assertIn('Join-Path $env:TEMP "bilibili-comment-danmaku-tool.ico"', script)
+        self.assertIn('$appName = "bilihub"', script)
+        self.assertIn('Join-Path $env:TEMP "$appName.ico"', script)
         self.assertIn("foreach ($size in @(256, 128, 64, 48, 32, 16))", script)
         self.assertIn("Format32bppArgb", script)
         self.assertIn("ImageFormat]::Png", script)
