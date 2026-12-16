@@ -9,30 +9,29 @@ const NAV: Array<{ key: ModuleKey; label: string; href: string }> = [
   { key: "settings", label: "设置", href: "/settings" },
 ];
 
+/** 顶部模块导航：不参与页面布局，只提供切换。各页面保留自己的原生外壳。 */
 export function AppShell({ active, children }: { active: ModuleKey; children: ReactNode }) {
   function navigate(href: string) {
     window.history.pushState({}, "", href);
     window.dispatchEvent(new PopStateEvent("popstate"));
   }
   return (
-    <div className="app-shell">
-      <aside className="app-nav" aria-label="模块导航">
-        <div className="app-brand">B站工具箱</div>
-        <nav>
-          {NAV.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              className={item.key === active ? "active" : ""}
-              aria-current={item.key === active ? "page" : undefined}
-              onClick={() => navigate(item.href)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-      </aside>
-      <main className="app-content">{children}</main>
-    </div>
+    <>
+      <nav className="hub-nav" aria-label="模块导航">
+        <span className="hub-brand">B站工具箱</span>
+        {NAV.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            className={item.key === active ? "active" : ""}
+            aria-current={item.key === active ? "page" : undefined}
+            onClick={() => navigate(item.href)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
+      {children}
+    </>
   );
 }

@@ -1,47 +1,44 @@
 /* BiliHub 统一外壳与新增模块样式。沿用工具型界面：紧凑、可扫描、中文优先。 */
 
-.app-shell {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  min-height: 100vh;
-}
-
-.app-nav {
-  border-right: 1px solid var(--line, #e5e7eb);
-  background: var(--panel, #f8fafc);
-  padding: 12px 8px;
-}
-
-.app-brand {
-  font-weight: 700;
-  font-size: 14px;
-  padding: 6px 8px 14px;
-}
-
-.app-nav nav {
+/* 顶部模块导航条：不包裹内容，避免与原页面的 .app-shell 布局嵌套互相挤压。 */
+.hub-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--line, #e5e7eb);
+  background: var(--panel, #f8fafc);
 }
 
-.app-nav button {
+.hub-brand {
+  font-weight: 700;
+  font-size: 13px;
+  margin-right: 8px;
+}
+
+.hub-nav button {
   border: 0;
   border-radius: 6px;
-  padding: 8px 10px;
+  padding: 6px 12px;
   background: transparent;
   color: inherit;
-  text-align: left;
   cursor: pointer;
   font-size: 13px;
 }
 
-.app-nav button.active {
+.hub-nav button.active {
   background: var(--accent, #2563eb);
   color: #fff;
 }
 
-.app-content {
-  min-width: 0;
+/* 新模块页（热门/下载/设置）自带容器，不复用原页面的 .app-shell */
+.hot-page,
+.download-page,
+.settings-page {
+  min-height: calc(100vh - 44px);
   padding: 16px 20px 40px;
 }
 
@@ -438,15 +435,13 @@
 }
 
 @media (max-width: 900px) {
-  .app-shell {
-    grid-template-columns: 1fr;
+  .hub-nav {
+    flex-wrap: wrap;
+    padding: 6px 10px;
   }
-  .app-nav {
-    border-right: 0;
-    border-bottom: 1px solid var(--line, #e5e7eb);
-  }
-  .app-nav nav {
-    flex-direction: row;
+  .hub-brand {
+    width: 100%;
+    margin: 0 0 4px;
   }
   .video-list .row {
     grid-template-columns: 24px 96px minmax(0, 1fr);
